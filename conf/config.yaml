@@ -1,0 +1,37 @@
+# Configuracion global del proyecto.
+# Toda decision reproducible vive aqui, no en el codigo ni en los notebooks.
+
+project:
+  code: R14
+  name: "Gasto anual con tarjeta de credito"
+  language: python
+
+seed: 42          # se usa en el split, el remuestreo y cada estimador
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  external: data/external
+  models: models
+  figures: reports/figures
+  tables: reports/tables
+
+split:
+  test_size: 0.20
+  # El target es continuo: se estratifica por sus cuantiles para que train y
+  # test cubran el mismo rango de gasto (fase 5 del guion).
+  stratify_bins: 10
+
+resampling:
+  method: repeated_kfold
+  n_splits: 5
+  n_repeats: 3
+
+metrics:
+  primary: neg_root_mean_squared_error   # metrica de seleccion en CV
+  report:                                # metricas que acompanan en el informe
+    - rmse
+    - mae
+    - r2
+    - mape

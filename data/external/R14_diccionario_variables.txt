@@ -1,0 +1,59 @@
+R14. Gasto con tarjeta de crédito
+=================================
+
+Tipo de problema: Regresión
+Variable objetivo: gasto_anual_tarjeta
+Observaciones: 4000    Variables: 18
+Fichero de datos: R14_gasto_tarjeta_credito.csv (UTF-8, separador coma, punto decimal)
+
+ENUNCIADO
+---------
+Un banco quiere estimar el gasto anual que hará cada cliente con su tarjeta de crédito.
+Con la estimación decidirá a qué clientes ofrece subir de categoría de tarjeta o ampliar
+el límite, y medirá el potencial de negocio de cada segmento.
+
+DICCIONARIO DE VARIABLES
+------------------------
+id_cliente                Identificador del cliente
+                            Tipo: identificador
+edad                      Edad (años)
+                            Tipo: cuantitativa
+estado_civil              Estado civil
+                            Tipo: nominal
+num_hijos                 Número de hijos
+                            Tipo: cuantitativa
+nivel_estudios            Nivel de estudios
+                            Tipo: ordinal: Obligatorios < Bachillerato/FP < Universitarios < Posgrado
+situacion_laboral         Situación laboral
+                            Tipo: nominal
+ingresos_anuales          Ingresos netos anuales declarados (€)
+                            Tipo: cuantitativa
+zona_residencia           Tipo de zona de residencia
+                            Tipo: nominal
+tipo_tarjeta              Categoría de la tarjeta
+                            Tipo: ordinal: Clásica < Oro < Platinum
+limite_credito            Límite de crédito mensual de la tarjeta (€)
+                            Tipo: cuantitativa
+antiguedad_cliente_anios  Antigüedad como cliente del banco (años)
+                            Tipo: cuantitativa
+nomina_domiciliada        Tiene la nómina o pensión domiciliada (Sí/No)
+                            Tipo: nominal
+usa_app_movil             Usa la aplicación móvil del banco (Sí/No)
+                            Tipo: nominal
+programa_puntos           Adherido al programa de puntos (Sí/No)
+                            Tipo: nominal
+tarjetas_adicionales      Número de tarjetas adicionales para familiares
+                            Tipo: cuantitativa
+productos_contratados     Número de productos contratados con el banco
+                            Tipo: cuantitativa
+pct_compras_aplazadas     Porcentaje del gasto que se paga aplazado
+                            Tipo: cuantitativa
+gasto_anual_tarjeta       Gasto anual con la tarjeta (€)
+                            Tipo: objetivo
+
+NOTAS
+-----
+Los datos son simulados, pero reproducen las relaciones de un problema real. Como en
+cualquier base de datos real, pueden contener valores perdidos, valores atípicos o
+errores de registro, y variables poco informativas: forma parte de la tarea detectarlos
+y decidir cómo tratarlos.

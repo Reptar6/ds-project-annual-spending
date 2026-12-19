@@ -1,0 +1,40 @@
+---
+title: "Gasto anual con tarjeta de credito"
+subtitle: "Caso R14 — 12 minutos"
+author: "Alvaro Valencia"
+date: today
+lang: es
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    incremental: false
+---
+
+## El problema
+
+<!-- Objetivo de negocio y que decision habilita la prediccion. -->
+
+## Los datos
+
+<!-- Volumen, variables, calidad. Un solo grafico. -->
+
+## Hallazgos del EDA
+
+<!-- Dos o tres relaciones que condicionaron el modelado. -->
+
+## Decisiones de modelado
+
+<!-- Preprocesamiento, los tres algoritmos y por que. -->
+
+## Resultados
+
+<!-- Assessment vs test. Sobreajuste. -->
+
+## Que explica el gasto
+
+<!-- Importancia de variables + dependencia parcial. -->
+
+## Conclusiones de negocio
+
+<!-- Sin jerga tecnica. -->

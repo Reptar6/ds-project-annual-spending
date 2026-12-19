@@ -1,0 +1,29 @@
+# Entorno
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datos y artefactos regenerables (semilla fija -> `make train`)
+data/interim/*
+data/processed/*
+models/*
+!**/.gitkeep
+
+# Quarto
+reports/quarto/*_files/
+reports/quarto/*.html
+reports/quarto/*.pdf
+reports/slides/*_files/
+.quarto/
+
+# Entrega
+dist/
+
+# macOS
+.DS_Store

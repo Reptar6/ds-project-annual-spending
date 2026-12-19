@@ -1,0 +1,70 @@
+---
+title: "Prediccion del gasto anual con tarjeta de credito"
+subtitle: "Caso R14 — Mineria de Datos e Inteligencia Artificial"
+author: "Alvaro Valencia"
+date: today
+lang: es
+---
+
+```{python}
+#| label: setup
+#| include: false
+from annual_spending.config import load_conf, seed
+```
+
+# Definicion del problema
+
+<!-- Fase 1. Objetivo de negocio, variable objetivo y uso que se dara a las
+     predicciones. Que decision concreta mejora el modelo. -->
+
+# Descripcion de los datos
+
+<!-- Fase 2. -->
+
+# Analisis exploratorio y data wrangling
+
+<!-- Fase 3. -->
+
+# Segmentacion previa
+
+<!-- Fase 4, opcional. Si se descarta, explicar por que. -->
+
+# Division en training y test
+
+<!-- Fase 5. Semilla y estrategia de estratificacion. -->
+
+# Preprocesamiento
+
+<!-- Fase 6. Justificar cada paso y por que va dentro del remuestreo. -->
+
+# Algoritmos candidatos
+
+<!-- Fase 7. Los tres seleccionados y por que pertenecen a familias distintas. -->
+
+# Pipelines
+
+<!-- Fase 8. Uno por combinacion de preprocesamiento y algoritmo. -->
+
+# Tuneado de hiperparametros
+
+<!-- Fase 9. Estrategia de busqueda y su justificacion. -->
+
+# Assessment y seleccion del modelo
+
+<!-- Fase 10. Metricas de CV. La seleccion NO usa el test. -->
+
+# Estimacion final y test
+
+<!-- Fase 11. Comparacion assessment vs test y lectura del sobreajuste. -->
+
+# Interpretacion
+
+<!-- Fase 12. Importancia de variables y dependencia parcial, en terminos de negocio. -->
+
+# Conclusiones
+
+<!-- Fase 13. En lenguaje de negocio. -->
+
+# Nota sobre el uso de herramientas de IA
+
+<!-- El guion exige declararlo. -->

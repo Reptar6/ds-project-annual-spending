@@ -1,0 +1,82 @@
+# Contrato de datos del caso R14 - Gasto con tarjeta de credito.
+#
+# Fuente: catalogo del curso. 4.000 observaciones, 18 variables, sin duplicados.
+# Diccionario original: data/external/R14_diccionario_variables.txt
+#
+# Enunciado: un banco quiere estimar el gasto anual de cada cliente con su
+# tarjeta para decidir a quien ofrece subir de categoria o ampliar el limite, y
+# para medir el potencial de negocio de cada segmento.
+#
+# El notebook 01_data_description verifica que el CSV cumple este contrato.
+
+source_file: raw_R14_gasto_tarjeta_credito.csv
+dictionary_file: R14_diccionario_variables.txt   # en data/external/
+encoding: utf-8
+separator: ","
+decimal: "."
+
+n_rows_expected: 4000
+n_cols_expected: 18
+
+target: gasto_anual_tarjeta        # Gasto anual con la tarjeta (euros)
+
+# Clasificacion de los predictores. Determina las ramas del ColumnTransformer,
+# por eso ordinal y nominal van separados: la ordinal conserva su orden.
+features:
+
+  numeric:
+    - edad                        # anios. OJO: contiene el centinela 999
+    - num_hijos                   # recuento 0-5
+    - ingresos_anuales            # euros netos declarados. 6,0 % de perdidos
+    - limite_credito              # euros, limite mensual
+    - antiguedad_cliente_anios    # anios, 0,2 - 40
+    - tarjetas_adicionales        # recuento 0-4
+    - productos_contratados       # recuento 1-9
+    - pct_compras_aplazadas       # porcentaje 0-91
+  # Los tres recuentos son discretos y de rango corto: en el EDA conviene
+  # valorar si rinden mejor como ordinales o agrupados en tramos.
+
+  nominal:
+    - estado_civil                # En pareja | Separado/a o divorciado/a | Soltero/a | Viudo/a
+    - situacion_laboral           # Asalariado | Autonomo | Desempleado | Funcionario | Jubilado
+    - zona_residencia             # Rural | Semiurbana | Urbana
+    - nomina_domiciliada          # Si | No
+    - usa_app_movil               # Si | No
+    - programa_puntos             # Si | No
+
+  ordinal:                        # el orden de la lista ES el orden del factor
+    nivel_estudios:               # 4,0 % de perdidos
+      - Obligatorios
+      - Bachillerato/FP
+      - Universitarios
+      - Posgrado
+    tipo_tarjeta:
+      - Clásica
+      - Oro
+      - Platinum
+
+# No son predictores.
+drop:
+  - id_cliente                    # identificador, 4.000 valores unicos
+
+# Fase 3: errores evidentes de registro, corregibles ANTES del split porque su
+# correccion no se calcula a partir del resto de los datos.
+#
+# Todo lo que se estime de los datos (imputacion, escalado, winsorizacion por
+# percentiles, agrupacion de niveles raros) NO va aqui: va en el preprocesador,
+# dentro del remuestreo.
+record_errors:
+
+  # Valores fuera de rango -> NaN.
+  impossible_values:
+    edad: {min: 18, max: 110}
+
+  # Codigos de error que el sistema de origen usa como "desconocido" -> NaN.
+  sentinel_values:
+    edad: [999]                   # 3 registros. El resto de edades va de 18 a 85
+
+# Perdidos detectados en el fichero crudo, antes de cualquier correccion.
+# Se documentan aqui para que la decision de imputacion quede justificada.
+missing_in_raw:
+  ingresos_anuales: 240           # 6,0 %
+  nivel_estudios: 160             # 4,0 %

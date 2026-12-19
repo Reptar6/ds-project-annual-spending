@@ -1,0 +1,31 @@
+# Versiones fijadas a diciembre de 2026.
+# El entorno es un venv de python.org 3.14 (ver Makefile), no conda.
+
+# Core
+pandas==3.1.*
+numpy==2.5.*
+pyyaml==6.0.*
+
+# Modelado
+# 1.10: ultima estable, wheels cp314. Los arboles y los random forest
+# aceptan NaN de forma nativa desde la 1.4, lo que habilita la variante
+# de preprocesado "tree_native_nan" (ver conf/models.yaml).
+scikit-learn==1.10.*
+xgboost==3.4.*
+
+# Visualizacion
+matplotlib==3.11.*
+seaborn==0.13.*
+
+# Notebooks
+jupyterlab==4.7.*
+ipykernel==7.4.*
+
+# Persistencia de modelos
+joblib==1.6.*
+
+# Calidad
+pytest==9.2.*
+
+# Paquete local del proyecto (imports limpios desde notebooks/)
+-e .

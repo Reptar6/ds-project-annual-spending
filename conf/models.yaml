@@ -1,0 +1,93 @@
+# Algoritmos candidatos y sus grids.
+#
+# El guion exige AL MENOS TRES algoritmos de familias distintas y prohibe pares
+# similares dentro del mismo caso (bagging vs random forest, ridge vs lasso).
+#
+# Estrategia acordada: se exploran los cuatro en los notebooks y se seleccionan
+# tres para el informe. La seleccion es una DECISION POST-EDA: se fija cuando el
+# analisis exploratorio indique que familias tienen sentido teorico para estos
+# datos (linealidad, interacciones, escala, volumen de observaciones).
+report_selection: []   # <- rellenar tras el EDA con los 3 elegidos y justificar
+
+# Variantes de preprocesamiento. El guion pide un pipeline por combinacion de
+# preprocesamiento y algoritmo (fase 8): cada candidato declara con cuales se
+# combina, y el producto de ambas listas son los workflows a evaluar.
+preprocessing:
+  default:
+    impute: true
+    notes: "Imputacion + transformacion + escalado + codificacion. Obligatoria para modelos que no admiten NaN."
+  tree_native_nan:
+    impute: false
+    notes: >
+      Sin imputar: se delega el tratamiento de los perdidos al propio arbol.
+      scikit-learn lo soporta en DecisionTree* y RandomForest* desde la 1.4, y
+      XGBoost de forma nativa. Contrastarla con "default" da una conclusion
+      propia sobre si imputar aporta algo en este caso.
+
+search:
+  strategy: random      # grid | random | halving | bayes
+  n_iter: 40            # solo para random/bayes
+  n_jobs: -1
+
+candidates:
+
+  elastic_net:
+    enabled: true
+    variants: [default]
+    family: "lineal regularizado"
+    estimator: sklearn.linear_model.ElasticNet
+    notes: "Linea base interpretable. Exige escalado; captura solo efectos lineales."
+    grid:
+      alpha: [0.001, 0.01, 0.1, 1.0, 10.0]
+      l1_ratio: [0.1, 0.5, 0.9, 1.0]
+
+  random_forest:
+    enabled: true
+    variants: [default, tree_native_nan]
+    family: "ensemble de arboles (bagging)"
+    estimator: sklearn.ensemble.RandomForestRegressor
+    notes: "Robusto a atipicos y no linealidades. Poco sensible al escalado."
+    grid:
+      n_estimators: [300, 600]
+      max_depth: [null, 10, 20]
+      min_samples_leaf: [1, 5, 20]
+      max_features: [0.3, 0.6, 1.0]
+
+  xgboost:
+    # PENDIENTE (resolver tras el EDA): instalado, pero NO CARGA en este Mac.
+    # Su binario necesita libomp.dylib (runtime de OpenMP), que macOS no trae y
+    # que el wheel no incluye. scikit-learn si empaqueta su propia copia, por
+    # eso el resto del stack funciona.
+    #   Opcion A  brew install libomp        -> se mantiene XGBoost. Un comando,
+    #             pero quien ejecute la entrega necesita hacer lo mismo.
+    #   Opcion B  sklearn.ensemble.HistGradientBoostingRegressor -> misma familia
+    #             (boosting de arboles), acepta NaN de forma nativa y trata
+    #             categoricas sin one-hot. Cero dependencias externas: el .zip
+    #             corre en cualquier maquina.
+    # Se decide cuando el EDA diga cuanto pesan los perdidos y las categoricas.
+    enabled: true
+    variants: [default, tree_native_nan]
+    family: "ensemble de arboles (boosting)"
+    estimator: xgboost.XGBRegressor
+    notes: >
+      Familia distinta de random_forest (boosting vs bagging), pero ambos son
+      ensembles de arboles. Si se presentan los dos, justificarlo de forma
+      explicita en el informe.
+    grid:
+      n_estimators: [300, 600, 1000]
+      learning_rate: [0.01, 0.05, 0.1]
+      max_depth: [3, 5, 8]
+      subsample: [0.7, 1.0]
+      colsample_bytree: [0.7, 1.0]
+
+  svr:
+    enabled: true
+    variants: [default]
+    family: "kernel / margen"
+    estimator: sklearn.svm.SVR
+    notes: "Familia claramente distinta de las anteriores. Exige escalado; coste alto si n crece."
+    grid:
+      kernel: [rbf]
+      C: [1.0, 10.0, 100.0]
+      gamma: [scale, 0.01, 0.1]
+      epsilon: [0.1, 0.5]
